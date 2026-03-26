@@ -1,0 +1,5 @@
+{
+  "name": "SecureSphere",
+  "description": "A comprehensive cybersecurity platform for phishing detection, intrusion monitoring, security alerts, and QR safety scanning with multi-language support.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

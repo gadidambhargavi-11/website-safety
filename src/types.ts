@@ -1,0 +1,172 @@
+export type Language = 'en' | 'te' | 'hi' | 'ta';
+
+export type Page = 'home' | 'phishing' | 'intrusion' | 'alerts' | 'qr';
+
+export interface VerificationResult {
+  status: 'Safe' | 'Suspicious' | 'Phishing' | 'Danger';
+  confidence: number;
+  explanation: string;
+  analysisPath: string;
+  correctReference?: string;
+  links: { title: string; url: string }[];
+  timestamp: number;
+  input: string;
+  type: 'text' | 'url' | 'email' | 'qr' | 'voice' | 'image';
+}
+
+export interface IntrusionLog {
+  id: string;
+  timestamp: number;
+  event: string;
+  ip: string;
+  location: string;
+  severity: 'Low' | 'Medium' | 'High';
+  status: 'Normal' | 'Anomalous';
+}
+
+export const UI_STRINGS: Record<Language, any> = {
+  en: {
+    title: 'SecureSphere',
+    tagline: 'Your Personal Cybersecurity Guardian',
+    home: 'Home',
+    phishing: 'Phishing Detection',
+    intrusion: 'Intrusion Monitoring',
+    alerts: 'Security Alerts',
+    qr: 'QR Safety Scanner',
+    getStarted: 'Start Protecting',
+    langSelect: 'Language',
+    check: 'Analyze Now',
+    placeholder: 'Enter URL, Email, or Message...',
+    safe: 'Safe',
+    suspicious: 'Suspicious',
+    phishingStatus: 'Phishing',
+    danger: 'Danger',
+    confidence: 'Confidence Score',
+    explanation: 'Analysis Explanation',
+    readAloud: 'Read Aloud',
+    voiceInput: 'Voice Input',
+    qrUpload: 'Upload QR Code',
+    qrScanning: 'Scanning QR...',
+    logs: 'System Logs',
+    severity: 'Severity',
+    action: 'Recommended Action',
+    history: 'Scan History',
+    noAlerts: 'No active threats detected.',
+    report: 'Report Threat',
+    monitoringActive: 'Monitoring System Activity...',
+    anomaliesFound: 'Anomalies Detected!',
+    trustedSources: 'Trusted References',
+    analysisPath: 'Analysis Path',
+    correctReference: 'Legitimate Reference',
+    imageAnalysis: 'Image Analysis',
+    uploadImage: 'Upload Image',
+  },
+  te: {
+    title: 'సెక్యూర్ స్పియర్ (SecureSphere)',
+    tagline: 'మీ వ్యక్తిగత సైబర్ సెక్యూరిటీ గార్డియన్',
+    home: 'హోమ్',
+    phishing: 'ఫిషింగ్ గుర్తింపు',
+    intrusion: 'చొరబాటు పర్యవేక్షణ',
+    alerts: 'భద్రతా హెచ్చరికలు',
+    qr: 'QR సేఫ్టీ స్కానర్',
+    getStarted: 'రక్షణ ప్రారంభించండి',
+    langSelect: 'భాష',
+    check: 'విశ్లేషించండి',
+    placeholder: 'URL, ఇమెయిల్ లేదా సందేశాన్ని నమోదు చేయండి...',
+    safe: 'సురక్షితం',
+    suspicious: 'అనుమానాస్పదం',
+    phishingStatus: 'ఫిషింగ్',
+    danger: 'ప్రమాదం',
+    confidence: 'విశ్వసనీయత స్కోరు',
+    explanation: 'విశ్లేషణ వివరణ',
+    readAloud: 'బిగ్గరగా చదవండి',
+    voiceInput: 'వాయిస్ ఇన్‌పుట్',
+    qrUpload: 'QR కోడ్‌ని అప్‌లోడ్ చేయండి',
+    qrScanning: 'QR స్కాన్ చేస్తోంది...',
+    logs: 'సిస్టమ్ లాగ్‌లు',
+    severity: 'తీవ్రత',
+    action: 'సిఫార్సు చేసిన చర్య',
+    history: 'స్కాన్ చరిత్ర',
+    noAlerts: 'క్రియాశీల బెదిరింపులు ఏవీ కనుగొనబడలేదు.',
+    report: 'ముప్పును నివేదించండి',
+    monitoringActive: 'సిస్టమ్ కార్యాచరణను పర్యవేక్షిస్తోంది...',
+    anomaliesFound: 'అసాధారణతలు కనుగొనబడ్డాయి!',
+    trustedSources: 'నమ్మకమైన మూలాలు',
+    analysisPath: 'విశ్లేషణ మార్గం',
+    correctReference: 'అసలైన సూచన',
+    imageAnalysis: 'చిత్ర విశ్లేషణ',
+    uploadImage: 'చిత్రాన్ని అప్‌లోడ్ చేయండి',
+  },
+  hi: {
+    title: 'सिक्योरस्फीयर (SecureSphere)',
+    tagline: 'आपका व्यक्तिगत साइबर सुरक्षा रक्षक',
+    home: 'होम',
+    phishing: 'फ़िशिंग पहचान',
+    intrusion: 'घुसपैठ निगरानी',
+    alerts: 'सुरक्षा अलर्ट',
+    qr: 'QR सुरक्षा स्कैनर',
+    getStarted: 'सुरक्षा शुरू करें',
+    langSelect: 'भाषा',
+    check: 'अभी विश्लेषण करें',
+    placeholder: 'URL, ईमेल या संदेश दर्ज करें...',
+    safe: 'सुरक्षित',
+    suspicious: 'संदिग्ध',
+    phishingStatus: 'फ़िशिंग',
+    danger: 'खतरा',
+    confidence: 'आत्मविश्वास स्कोर',
+    explanation: 'विश्लेषण स्पष्टीकरण',
+    readAloud: 'जोर से पढ़ें',
+    voiceInput: 'वॉयस इनपुट',
+    qrUpload: 'QR कोड अपलोड करें',
+    qrScanning: 'QR स्कैन हो रहा है...',
+    logs: 'सिस्टम लॉग',
+    severity: 'गंभीरता',
+    action: 'अनुशंसित कार्रवाई',
+    history: 'स्कैन इतिहास',
+    noAlerts: 'कोई सक्रिय खतरा नहीं मिला।',
+    report: 'खतरे की रिपोर्ट करें',
+    monitoringActive: 'सिस्टम गतिविधि की निगरानी...',
+    anomaliesFound: 'असंगतियां मिलीं!',
+    trustedSources: 'विश्वसनीय स्रोत',
+    analysisPath: 'विश्लेषण पथ',
+    correctReference: 'सही संदर्भ',
+    imageAnalysis: 'छवि विश्लेषण',
+    uploadImage: 'छवि अपलोड करें',
+  },
+  ta: {
+    title: 'செக்யூர்ஸ்பியர் (SecureSphere)',
+    tagline: 'உங்கள் தனிப்பட்ட இணைய பாதுகாப்பு காவலர்',
+    home: 'முகப்பு',
+    phishing: 'பிஷிங் கண்டறிதல்',
+    intrusion: 'ஊடுருவல் கண்காணிப்பு',
+    alerts: 'பாதுகாப்பு எச்சரிக்கைகள்',
+    qr: 'QR பாதுகாப்பு ஸ்கேனர்',
+    getStarted: 'பாதுகாப்பைத் தொடங்குங்கள்',
+    langSelect: 'மொழி',
+    check: 'இப்போது பகுப்பாய்வு செய்யுங்கள்',
+    placeholder: 'URL, மின்னஞ்சல் அல்லது செய்தியை உள்ளிடவும்...',
+    safe: 'பாதுகாப்பானது',
+    suspicious: 'சந்தேகத்திற்குரியது',
+    phishingStatus: 'பிஷிங்',
+    danger: 'ஆபத்து',
+    confidence: 'நம்பிக்கை மதிப்பெண்',
+    explanation: 'பகுப்பாய்வு விளக்கம்',
+    readAloud: 'சத்தமாக வாசிக்கவும்',
+    voiceInput: 'குரல் உள்ளீடு',
+    qrUpload: 'QR குறியீட்டைப் பதிவேற்றவும்',
+    qrScanning: 'QR ஸ்கேன் செய்கிறது...',
+    logs: 'கணினி பதிவுகள்',
+    severity: 'தீவிரம்',
+    action: 'பரிந்துரைக்கப்பட்ட நடவடிக்கை',
+    history: 'ஸ்கேன் வரலாறு',
+    noAlerts: 'செயலில் உள்ள அச்சுறுத்தல்கள் எதுவும் கண்டறியப்படவில்லை.',
+    report: 'அச்சுறுத்தலைப் புகாரளிக்கவும்',
+    monitoringActive: 'கணினி செயல்பாட்டைக் கண்காணித்தல்...',
+    anomaliesFound: 'முரண்பாடுகள் கண்டறியப்பட்டன!',
+    trustedSources: 'நம்பகமான ஆதாரங்கள்',
+    analysisPath: 'பகுப்பாய்வு பாதை',
+    correctReference: 'சரியான குறிப்பு',
+    imageAnalysis: 'பட பகுப்பாய்வு',
+    uploadImage: 'படத்தைப் பதிவேற்றவும்',
+  }
+};
